@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scholarships — CASAAID</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+
+:root {
+    --primary: #1e3a5f;
+    --primary-light: #2c5282;
+    --accent: #3b82f6;
+    --accent-hover: #2563eb;
+    --text: #1f2937;
+    --text-light: #6b7280;
+    --bg: #f8fafc;
+    --white: #ffffff;
+    --card-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+    --card-shadow-hover: 0 20px 25px -5px rgba(0, 0, 0, 0.08), 0 10px 10px -5px rgba(0, 0, 0, 0.02);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    color: var(--text);
+    background: var(--bg);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Navigation */
+nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(0,0,0,0.05);
+}
+
+.nav-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--primary);
+    text-decoration: none;
+    letter-spacing: -0.5px;
+}
+
+.logo span { color: var(--accent); }
+
+.nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--text);
+    font-weight: 500;
+    font-size: 0.95rem;
+    transition: color 0.2s;
+    position: relative;
+}
+
+.nav-links a:hover { color: var(--accent); }
+
+.nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--accent);
+    transition: width 0.3s;
+}
+
+.nav-links a:hover::after { width: 100%; }
+
+.nav-links a.active { color: var(--accent); }
+.nav-links a.active::after { width: 100%; }
+
+.btn-primary {
+    background: var(--accent);
+    color: white;
+    padding: 0.6rem 1.5rem;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: all 0.3s;
+    border: none;
+    cursor: pointer;
+    display: inline-block;
+}
+
+.btn-primary:hover {
+    background: var(--accent-hover);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+}
+
+.btn-secondary {
+    background: transparent;
+    color: var(--accent);
+    padding: 0.6rem 1.5rem;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: all 0.3s;
+    border: 2px solid var(--accent);
+    cursor: pointer;
+    display: inline-block;
+}
+
+.btn-secondary:hover {
+    background: var(--accent);
+    color: white;
+}
+
+/* Page Header */
+.page-header {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+    color: white;
+    padding: 4rem 2rem;
+    text-align: center;
+}
+
+.page-header h1 {
+    font-size: clamp(2rem, 4vw, 2.75rem);
+    font-weight: 800;
+    margin-bottom: 0.5rem;
+    letter-spacing: -0.5px;
+}
+
+.page-header p {
+    font-size: 1.1rem;
+    opacity: 0.85;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+/* Section styles */
+.section {
+    padding: 4rem 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.section-header {
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+.section-header h2 {
+    font-size: 2.25rem;
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 0.5rem;
+}
+
+.section-header p {
+    color: var(--text-light);
+    font-size: 1.1rem;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+/* Card styles */
+.card {
+    background: var(--white);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: var(--card-shadow);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    border: 1px solid rgba(0,0,0,0.04);
+}
+
+.card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--card-shadow-hover);
+}
+
+.card-content { padding: 1.75rem; }
+
+.card-content h3 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 0.75rem;
+}
+
+.card-content p {
+    color: var(--text-light);
+    font-size: 0.95rem;
+    line-height: 1.7;
+}
+
+/* Footer */
+footer {
+    background: var(--primary);
+    color: white;
+    padding: 3rem 2rem 2rem;
+}
+
+.footer-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 3rem;
+    margin-bottom: 2rem;
+}
+
+.footer-brand .logo {
+    color: white;
+    margin-bottom: 1rem;
+    display: inline-block;
+}
+
+.footer-brand p {
+    opacity: 0.8;
+    font-size: 0.95rem;
+    line-height: 1.7;
+}
+
+.footer-links h4 {
+    font-size: 1rem;
+    margin-bottom: 1rem;
+    font-weight: 600;
+}
+
+.footer-links ul { list-style: none; }
+.footer-links li { margin-bottom: 0.5rem; }
+
+.footer-links a {
+    color: rgba(255,255,255,0.7);
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: color 0.2s;
+}
+
+.footer-links a:hover { color: white; }
+
+.footer-bottom {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding-top: 2rem;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    text-align: center;
+    color: rgba(255,255,255,0.6);
+    font-size: 0.9rem;
+}
+
+/* Mobile */
+.mobile-menu-btn {
+    display: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0.5rem;
+}
+
+.mobile-menu-btn span {
+    display: block;
+    width: 24px;
+    height: 2px;
+    background: var(--text);
+    margin: 5px 0;
+    transition: 0.3s;
+}
+
+@media (max-width: 768px) {
+    .nav-links { display: none; }
+    .mobile-menu-btn { display: block; }
+    .section-header h2 { font-size: 1.75rem; }
+}
+
+html { scroll-behavior: smooth; }
+
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-in {
+    animation: fadeInUp 0.6s ease-out forwards;
+    opacity: 0;
+}
+
+
+.scholarship-card {
+    background: var(--white);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: var(--card-shadow);
+    border: 1px solid rgba(0,0,0,0.04);
+    margin-bottom: 2rem;
+    transition: all 0.3s;
+}
+
+.scholarship-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--card-shadow-hover);
+}
+
+.scholarship-header {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+    color: white;
+    padding: 1.5rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.scholarship-header h3 {
+    font-size: 1.35rem;
+    font-weight: 700;
+}
+
+.scholarship-badge {
+    background: rgba(255,255,255,0.2);
+    padding: 0.35rem 1rem;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.scholarship-body {
+    padding: 2rem;
+}
+
+.scholarship-body p {
+    color: var(--text-light);
+    line-height: 1.8;
+    margin-bottom: 1.5rem;
+}
+
+.coverage-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.coverage-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem;
+    background: #f0f9ff;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    color: var(--primary);
+}
+
+.coverage-item .check {
+    color: #22c55e;
+    font-weight: 700;
+    font-size: 1.1rem;
+}
+
+.eligibility-box {
+    background: #fef3c7;
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin-top: 1rem;
+}
+
+.eligibility-box h4 {
+    color: #92400e;
+    font-size: 1rem;
+    margin-bottom: 0.75rem;
+}
+
+.eligibility-box ul {
+    list-style: none;
+    padding: 0;
+}
+
+.eligibility-box li {
+    color: #78350f;
+    font-size: 0.9rem;
+    padding: 0.25rem 0;
+    padding-left: 1.5rem;
+    position: relative;
+}
+
+.eligibility-box li::before {
+    content: '•';
+    position: absolute;
+    left: 0;
+    color: #d97706;
+    font-weight: 700;
+}
+
+.process-steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem;
+    margin-top: 2rem;
+}
+
+.process-step {
+    background: var(--white);
+    border-radius: 12px;
+    padding: 2rem 1.5rem;
+    text-align: center;
+    box-shadow: var(--card-shadow);
+    border: 1px solid rgba(0,0,0,0.04);
+    position: relative;
+}
+
+.step-number {
+    width: 48px;
+    height: 48px;
+    background: var(--accent);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 1.2rem;
+    margin: 0 auto 1rem;
+}
+
+.process-step h4 {
+    color: var(--primary);
+    font-size: 1.1rem;
+    margin-bottom: 0.5rem;
+}
+
+.process-step p {
+    color: var(--text-light);
+    font-size: 0.9rem;
+    line-height: 1.6;
+}
+
+.comparison-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 2rem;
+    background: var(--white);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: var(--card-shadow);
+}
+
+.comparison-table th {
+    background: var(--primary);
+    color: white;
+    padding: 1rem;
+    text-align: left;
+    font-weight: 600;
+}
+
+.comparison-table td {
+    padding: 1rem;
+    border-bottom: 1px solid #f1f5f9;
+    color: var(--text-light);
+}
+
+.comparison-table tr:last-child td {
+    border-bottom: none;
+}
+
+.comparison-table tr:hover td {
+    background: #f8fafc;
+}
+
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="nav-container">
+            <a href="index.html" class="logo">CASAA<span>ID</span></a>
+            <ul class="nav-links">
+                <li><a href="index.html" >Home</a></li>
+                <li><a href="programs.html" >Programs</a></li>
+                <li><a href="about.html" >About</a></li>
+                <li><a href="scholarships.html" class="active">Scholarships</a></li>
+                <li><a href="contact.html" >Contact</a></li>
+            </ul>
+            <a href="apply.html" class="btn-primary">Apply Now</a>
+            <button class="mobile-menu-btn" aria-label="Menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <header class="page-header">
+        <h1>Scholarship Opportunities</h1>
+        <p>Discover the full range of scholarships available for international students studying in China.</p>
+    </header>
+
+    <section class="section">
+        <div class="section-header">
+            <h2>Available Scholarships</h2>
+            <p>We help you access these major scholarship programs with full application support.</p>
+        </div>
+
+        <!-- CSC Scholarship -->
+        <div class="scholarship-card animate-in">
+            <div class="scholarship-header">
+                <h3>Chinese Government Scholarship (CSC)</h3>
+                <span class="scholarship-badge">Full Coverage</span>
+            </div>
+            <div class="scholarship-body">
+                <p>The Chinese Government Scholarship is the most prestigious and comprehensive scholarship program for international students. Funded by the Ministry of Education of China, it covers tuition, accommodation, medical insurance, and provides a monthly living stipend.</p>
+                <div class="coverage-list">
+                    <div class="coverage-item"><span class="check">✓</span> Full Tuition Fee</div>
+                    <div class="coverage-item"><span class="check">✓</span> On-Campus Accommodation</div>
+                    <div class="coverage-item"><span class="check">✓</span> Monthly Stipend (¥3,000)</div>
+                    <div class="coverage-item"><span class="check">✓</span> Medical Insurance</div>
+                </div>
+                <div class="eligibility-box">
+                    <h4>Eligibility Requirements</h4>
+                    <ul>
+                        <li>Non-Chinese citizen in good health</li>
+                        <li>High school diploma (for Bachelor's) or Bachelor's degree (for Master's)</li>
+                        <li>Age under 25 (Bachelor's) or under 35 (Master's)</li>
+                        <li>Language proficiency (HSK for Chinese programs, IELTS/TOEFL for English programs)</li>
+                    </ul>
+                </div>
+                <div style="margin-top: 1.5rem;">
+                    <a href="apply.html" class="btn-primary">Apply for CSC Scholarship</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Provincial Scholarship -->
+        <div class="scholarship-card animate-in">
+            <div class="scholarship-header">
+                <h3>Provincial Government Scholarships</h3>
+                <span class="scholarship-badge">Partial to Full</span>
+            </div>
+            <div class="scholarship-body">
+                <p>Various Chinese provinces offer their own scholarship programs to attract international talent. These scholarships vary in coverage depending on the province and university, ranging from partial tuition waivers to full funding packages.</p>
+                <div class="coverage-list">
+                    <div class="coverage-item"><span class="check">✓</span> Tuition Waiver (Partial/Full)</div>
+                    <div class="coverage-item"><span class="check">✓</span> Accommodation Support</div>
+                    <div class="coverage-item"><span class="check">✓</span> Living Allowance (varies)</div>
+                    <div class="coverage-item"><span class="check">✓</span> Medical Insurance</div>
+                </div>
+                <div class="eligibility-box">
+                    <h4>Eligibility Requirements</h4>
+                    <ul>
+                        <li>Non-Chinese citizen with valid passport</li>
+                        <li>Meet university admission requirements</li>
+                        <li>Good academic standing and conduct</li>
+                        <li>Some provinces require specific country of origin</li>
+                    </ul>
+                </div>
+                <div style="margin-top: 1.5rem;">
+                    <a href="apply.html" class="btn-primary">Apply for Provincial Scholarship</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- University Scholarship -->
+        <div class="scholarship-card animate-in">
+            <div class="scholarship-header">
+                <h3>University-Specific Scholarships</h3>
+                <span class="scholarship-badge">Various Levels</span>
+            </div>
+            <div class="scholarship-body">
+                <p>Many Chinese universities offer their own scholarship programs to attract outstanding international students. These can range from 50% tuition waivers to full scholarships covering all expenses. Each university has its own criteria and application process.</p>
+                <div class="coverage-list">
+                    <div class="coverage-item"><span class="check">✓</span> 50%-100% Tuition Waiver</div>
+                    <div class="coverage-item"><span class="check">✓</span> Accommodation (varies)</div>
+                    <div class="coverage-item"><span class="check">✓</span> Monthly Stipend (select universities)</div>
+                    <div class="coverage-item"><span class="check">✓</span> Research Grants (for graduates)</div>
+                </div>
+                <div class="eligibility-box">
+                    <h4>Eligibility Requirements</h4>
+                    <ul>
+                        <li>Admitted to the specific university program</li>
+                        <li>Strong academic record</li>
+                        <li>Some require additional essays or interviews</li>
+                        <li>Early application is often required</li>
+                    </ul>
+                </div>
+                <div style="margin-top: 1.5rem;">
+                    <a href="apply.html" class="btn-primary">Apply for University Scholarship</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Belt and Road -->
+        <div class="scholarship-card animate-in">
+            <div class="scholarship-header">
+                <h3>Belt and Road Initiative Scholarship</h3>
+                <span class="scholarship-badge">Full Coverage</span>
+            </div>
+            <div class="scholarship-body">
+                <p>Designed to strengthen educational cooperation between China and Belt and Road partner countries. This scholarship offers comprehensive support for students from participating nations to study in China and contribute to mutual development.</p>
+                <div class="coverage-list">
+                    <div class="coverage-item"><span class="check">✓</span> Full Tuition Fee</div>
+                    <div class="coverage-item"><span class="check">✓</span> Accommodation</div>
+                    <div class="coverage-item"><span class="check">✓</span> Monthly Stipend</div>
+                    <div class="coverage-item"><span class="check">✓</span> Round-trip Airfare</div>
+                </div>
+                <div class="eligibility-box">
+                    <h4>Eligibility Requirements</h4>
+                    <ul>
+                        <li>Citizen of a Belt and Road partner country</li>
+                        <li>Meet university admission standards</li>
+                        <li>Commitment to return and contribute to home country</li>
+                        <li>Language proficiency as required by program</li>
+                    </ul>
+                </div>
+                <div style="margin-top: 1.5rem;">
+                    <a href="apply.html" class="btn-primary">Apply for BRI Scholarship</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" style="background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%); max-width: 100%; padding: 4rem 2rem;">
+        <div style="max-width: 1200px; margin: 0 auto;">
+            <div class="section-header">
+                <h2>Application Process</h2>
+                <p>Follow these simple steps to apply for your scholarship with CASAAID.</p>
+            </div>
+            <div class="process-steps">
+                <div class="process-step animate-in">
+                    <div class="step-number">1</div>
+                    <h4>Free Consultation</h4>
+                    <p>Contact us for a free consultation to discuss your goals and eligibility.</p>
+                </div>
+                <div class="process-step animate-in">
+                    <div class="step-number">2</div>
+                    <h4>Document Review</h4>
+                    <p>We review your academic documents and help you prepare a strong application.</p>
+                </div>
+                <div class="process-step animate-in">
+                    <div class="step-number">3</div>
+                    <h4>University Match</h4>
+                    <p>We match you with the best universities and scholarship programs for your profile.</p>
+                </div>
+                <div class="process-step animate-in">
+                    <div class="step-number">4</div>
+                    <h4>Application Submit</h4>
+                    <p>We submit your applications and track their progress with the universities.</p>
+                </div>
+                <div class="process-step animate-in">
+                    <div class="step-number">5</div>
+                    <h4>Scholarship Award</h4>
+                    <p>Receive your scholarship award letter and acceptance from the university.</p>
+                </div>
+                <div class="process-step animate-in">
+                    <div class="step-number">6</div>
+                    <h4>Visa & Travel</h4>
+                    <p>We assist with visa application and travel arrangements to China.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="section-header">
+            <h2>Scholarship Comparison</h2>
+            <p>Quick overview of what each scholarship covers.</p>
+        </div>
+        <div style="overflow-x: auto;">
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>Scholarship</th>
+                        <th>Tuition</th>
+                        <th>Accommodation</th>
+                        <th>Stipend</th>
+                        <th>Insurance</th>
+                        <th>Airfare</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>CSC</strong></td>
+                        <td>Full</td>
+                        <td>Full</td>
+                        <td>¥3,000/mo</td>
+                        <td>Yes</td>
+                        <td>No</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Provincial</strong></td>
+                        <td>Partial-Full</td>
+                        <td>Partial</td>
+                        <td>Varies</td>
+                        <td>Yes</td>
+                        <td>No</td>
+                    </tr>
+                    <tr>
+                        <td><strong>University</strong></td>
+                        <td>50%-100%</td>
+                        <td>Varies</td>
+                        <td>Select</td>
+                        <td>Yes</td>
+                        <td>No</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Belt & Road</strong></td>
+                        <td>Full</td>
+                        <td>Full</td>
+                        <td>Yes</td>
+                        <td>Yes</td>
+                        <td>Yes</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section class="section" style="text-align: center; padding: 3rem 2rem;">
+        <h2 style="color: var(--primary); font-size: 1.75rem; margin-bottom: 1rem;">Not Sure Which Scholarship is Right for You?</h2>
+        <p style="color: var(--text-light); margin-bottom: 2rem; max-width: 600px; margin-left: auto; margin-right: auto;">Our experts will assess your profile and recommend the best scholarship opportunities for your situation.</p>
+        <a href="apply.html" class="btn-primary" style="font-size: 1.1rem; padding: 0.9rem 2.5rem;">Get Free Assessment</a>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-brand">
+                <a href="index.html" class="logo">CASAA<span>ID</span></a>
+                <p>China Admission Scholarship Agency Aid is dedicated to helping international students access quality education in China through comprehensive scholarship support and university placement services.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Programs</h4>
+                <ul>
+                    <li><a href="programs.html">Medicine</a></li>
+                    <li><a href="programs.html">Law & Philosophy</a></li>
+                    <li><a href="programs.html">Engineering</a></li>
+                    <li><a href="programs.html">Computer Science</a></li>
+                    <li><a href="programs.html">Architecture</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Support</h4>
+                <ul>
+                    <li><a href="scholarships.html">Scholarship Guide</a></li>
+                    <li><a href="about.html">Application Process</a></li>
+                    <li><a href="contact.html">Visa Assistance</a></li>
+                    <li><a href="about.html">FAQ</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Contact</h4>
+                <ul>
+                    <li><a href="contact.html">Email: info@casaaid.org</a></li>
+                    <li><a href="contact.html">WeChat: CASAAID</a></li>
+                    <li><a href="contact.html">WhatsApp: +86 XXX XXXX XXXX</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 CASAAID — China Admission Scholarship Agency Aid. All rights reserved.</p>
+        </div>
+    </footer>
+
+</body>
+</html>

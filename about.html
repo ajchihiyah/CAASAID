@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us — CASAAID</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+
+:root {
+    --primary: #1e3a5f;
+    --primary-light: #2c5282;
+    --accent: #3b82f6;
+    --accent-hover: #2563eb;
+    --text: #1f2937;
+    --text-light: #6b7280;
+    --bg: #f8fafc;
+    --white: #ffffff;
+    --card-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+    --card-shadow-hover: 0 20px 25px -5px rgba(0, 0, 0, 0.08), 0 10px 10px -5px rgba(0, 0, 0, 0.02);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    color: var(--text);
+    background: var(--bg);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Navigation */
+nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(0,0,0,0.05);
+}
+
+.nav-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--primary);
+    text-decoration: none;
+    letter-spacing: -0.5px;
+}
+
+.logo span { color: var(--accent); }
+
+.nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--text);
+    font-weight: 500;
+    font-size: 0.95rem;
+    transition: color 0.2s;
+    position: relative;
+}
+
+.nav-links a:hover { color: var(--accent); }
+
+.nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--accent);
+    transition: width 0.3s;
+}
+
+.nav-links a:hover::after { width: 100%; }
+
+.nav-links a.active { color: var(--accent); }
+.nav-links a.active::after { width: 100%; }
+
+.btn-primary {
+    background: var(--accent);
+    color: white;
+    padding: 0.6rem 1.5rem;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: all 0.3s;
+    border: none;
+    cursor: pointer;
+    display: inline-block;
+}
+
+.btn-primary:hover {
+    background: var(--accent-hover);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+}
+
+.btn-secondary {
+    background: transparent;
+    color: var(--accent);
+    padding: 0.6rem 1.5rem;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: all 0.3s;
+    border: 2px solid var(--accent);
+    cursor: pointer;
+    display: inline-block;
+}
+
+.btn-secondary:hover {
+    background: var(--accent);
+    color: white;
+}
+
+/* Page Header */
+.page-header {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+    color: white;
+    padding: 4rem 2rem;
+    text-align: center;
+}
+
+.page-header h1 {
+    font-size: clamp(2rem, 4vw, 2.75rem);
+    font-weight: 800;
+    margin-bottom: 0.5rem;
+    letter-spacing: -0.5px;
+}
+
+.page-header p {
+    font-size: 1.1rem;
+    opacity: 0.85;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+/* Section styles */
+.section {
+    padding: 4rem 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.section-header {
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+.section-header h2 {
+    font-size: 2.25rem;
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 0.5rem;
+}
+
+.section-header p {
+    color: var(--text-light);
+    font-size: 1.1rem;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+/* Card styles */
+.card {
+    background: var(--white);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: var(--card-shadow);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    border: 1px solid rgba(0,0,0,0.04);
+}
+
+.card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--card-shadow-hover);
+}
+
+.card-content { padding: 1.75rem; }
+
+.card-content h3 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 0.75rem;
+}
+
+.card-content p {
+    color: var(--text-light);
+    font-size: 0.95rem;
+    line-height: 1.7;
+}
+
+/* Footer */
+footer {
+    background: var(--primary);
+    color: white;
+    padding: 3rem 2rem 2rem;
+}
+
+.footer-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 3rem;
+    margin-bottom: 2rem;
+}
+
+.footer-brand .logo {
+    color: white;
+    margin-bottom: 1rem;
+    display: inline-block;
+}
+
+.footer-brand p {
+    opacity: 0.8;
+    font-size: 0.95rem;
+    line-height: 1.7;
+}
+
+.footer-links h4 {
+    font-size: 1rem;
+    margin-bottom: 1rem;
+    font-weight: 600;
+}
+
+.footer-links ul { list-style: none; }
+.footer-links li { margin-bottom: 0.5rem; }
+
+.footer-links a {
+    color: rgba(255,255,255,0.7);
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: color 0.2s;
+}
+
+.footer-links a:hover { color: white; }
+
+.footer-bottom {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding-top: 2rem;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    text-align: center;
+    color: rgba(255,255,255,0.6);
+    font-size: 0.9rem;
+}
+
+/* Mobile */
+.mobile-menu-btn {
+    display: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0.5rem;
+}
+
+.mobile-menu-btn span {
+    display: block;
+    width: 24px;
+    height: 2px;
+    background: var(--text);
+    margin: 5px 0;
+    transition: 0.3s;
+}
+
+@media (max-width: 768px) {
+    .nav-links { display: none; }
+    .mobile-menu-btn { display: block; }
+    .section-header h2 { font-size: 1.75rem; }
+}
+
+html { scroll-behavior: smooth; }
+
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-in {
+    animation: fadeInUp 0.6s ease-out forwards;
+    opacity: 0;
+}
+
+
+.about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: center;
+    margin-bottom: 4rem;
+}
+
+.about-grid img {
+    width: 100%;
+    border-radius: 16px;
+    box-shadow: var(--card-shadow);
+    object-fit: cover;
+    height: 350px;
+}
+
+.about-grid h3 {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 1rem;
+}
+
+.about-grid p {
+    color: var(--text-light);
+    line-height: 1.8;
+    margin-bottom: 1rem;
+}
+
+.values-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+    margin-top: 2rem;
+}
+
+.value-card {
+    background: var(--white);
+    border-radius: 12px;
+    padding: 2rem;
+    box-shadow: var(--card-shadow);
+    border: 1px solid rgba(0,0,0,0.04);
+    text-align: center;
+    transition: all 0.3s;
+}
+
+.value-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--card-shadow-hover);
+}
+
+.value-icon {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+}
+
+.value-card h4 {
+    color: var(--primary);
+    font-size: 1.1rem;
+    margin-bottom: 0.5rem;
+}
+
+.value-card p {
+    color: var(--text-light);
+    font-size: 0.9rem;
+    line-height: 1.6;
+}
+
+.timeline {
+    position: relative;
+    padding: 2rem 0;
+}
+
+.timeline-item {
+    display: flex;
+    gap: 2rem;
+    margin-bottom: 2rem;
+    align-items: flex-start;
+}
+
+.timeline-year {
+    background: var(--accent);
+    color: white;
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    min-width: 80px;
+    text-align: center;
+}
+
+.timeline-content h4 {
+    color: var(--primary);
+    font-size: 1.1rem;
+    margin-bottom: 0.3rem;
+}
+
+.timeline-content p {
+    color: var(--text-light);
+    font-size: 0.95rem;
+}
+
+.team-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+.team-card {
+    background: var(--white);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: var(--card-shadow);
+    text-align: center;
+    transition: all 0.3s;
+}
+
+.team-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--card-shadow-hover);
+}
+
+.team-card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+}
+
+.team-info {
+    padding: 1.25rem;
+}
+
+.team-info h4 {
+    color: var(--primary);
+    font-size: 1.1rem;
+    margin-bottom: 0.25rem;
+}
+
+.team-info p {
+    color: var(--text-light);
+    font-size: 0.85rem;
+}
+
+.faq-item {
+    background: var(--white);
+    border-radius: 12px;
+    margin-bottom: 1rem;
+    box-shadow: var(--card-shadow);
+    overflow: hidden;
+}
+
+.faq-question {
+    padding: 1.25rem 1.5rem;
+    font-weight: 600;
+    color: var(--primary);
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.faq-answer {
+    padding: 0 1.5rem 1.25rem;
+    color: var(--text-light);
+    line-height: 1.7;
+}
+
+@media (max-width: 768px) {
+    .about-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+}
+
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="nav-container">
+            <a href="index.html" class="logo">CASAA<span>ID</span></a>
+            <ul class="nav-links">
+                <li><a href="index.html" >Home</a></li>
+                <li><a href="programs.html" >Programs</a></li>
+                <li><a href="about.html" class="active">About</a></li>
+                <li><a href="scholarships.html" >Scholarships</a></li>
+                <li><a href="contact.html" >Contact</a></li>
+            </ul>
+            <a href="apply.html" class="btn-primary">Apply Now</a>
+            <button class="mobile-menu-btn" aria-label="Menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <header class="page-header">
+        <h1>About CASAAID</h1>
+        <p>Your trusted partner in accessing world-class education in China through comprehensive scholarship support.</p>
+    </header>
+
+    <section class="section">
+        <div class="about-grid animate-in">
+            <div>
+                <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=600&h=400&fit=crop" alt="Students studying together">
+            </div>
+            <div>
+                <h3>Our Mission</h3>
+                <p>At CASAAID, we believe that quality education should be accessible to everyone, regardless of financial background. Our mission is to bridge the gap between talented international students and world-class Chinese universities by providing comprehensive scholarship support and guidance throughout the entire admission process.</p>
+                <p>Founded in 2018, we have helped over 2,000 students from 40+ countries secure placements at top Chinese institutions, with full or partial scholarship coverage.</p>
+                <a href="contact.html" class="btn-primary">Get in Touch</a>
+            </div>
+        </div>
+
+        <div class="about-grid animate-in" style="direction: rtl;">
+            <div style="direction: ltr;">
+                <img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?w=600&h=400&fit=crop" alt="Team collaboration">
+            </div>
+            <div style="direction: ltr;">
+                <h3>Why Choose Us?</h3>
+                <p>Our services are completely free for students. We are funded by our partner universities, which means you pay nothing for our expert guidance. From selecting the right program to preparing your application documents and securing your visa, we walk with you every step of the way.</p>
+                <p>Our team consists of former international students who have personally experienced the Chinese education system, giving us unique insights into what universities are looking for and how to present your application in the best possible light.</p>
+                <a href="apply.html" class="btn-primary">Start Your Application</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" style="background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%); max-width: 100%; padding: 4rem 2rem;">
+        <div style="max-width: 1200px; margin: 0 auto;">
+            <div class="section-header">
+                <h2>Our Core Values</h2>
+                <p>The principles that guide everything we do.</p>
+            </div>
+            <div class="values-grid">
+                <div class="value-card animate-in">
+                    <div class="value-icon">🎯</div>
+                    <h4>Student-First</h4>
+                    <p>Every decision we make puts the student's best interest at the center. Your success is our success.</p>
+                </div>
+                <div class="value-card animate-in">
+                    <div class="value-icon">🤝</div>
+                    <h4>Transparency</h4>
+                    <p>We provide honest, clear information about programs, scholarships, and your chances of admission.</p>
+                </div>
+                <div class="value-card animate-in">
+                    <div class="value-icon">🌍</div>
+                    <h4>Inclusivity</h4>
+                    <p>We welcome students from all countries, backgrounds, and walks of life. Education knows no borders.</p>
+                </div>
+                <div class="value-card animate-in">
+                    <div class="value-icon">⚡</div>
+                    <h4>Excellence</h4>
+                    <p>We strive for excellence in every application we prepare, giving you the best chance of success.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="section-header">
+            <h2>Our Journey</h2>
+            <p>Key milestones in our story of helping students achieve their dreams.</p>
+        </div>
+        <div class="timeline">
+            <div class="timeline-item animate-in">
+                <div class="timeline-year">2018</div>
+                <div class="timeline-content">
+                    <h4>CASAAID Founded</h4>
+                    <p>Started with a small team of passionate educators in Beijing, helping the first 50 students secure placements.</p>
+                </div>
+            </div>
+            <div class="timeline-item animate-in">
+                <div class="timeline-year">2020</div>
+                <div class="timeline-content">
+                    <h4>Expanded to 15 Partner Universities</h4>
+                    <p>Grew our network to include top-tier universities across China, offering more program options than ever.</p>
+                </div>
+            </div>
+            <div class="timeline-item animate-in">
+                <div class="timeline-year">2022</div>
+                <div class="timeline-content">
+                    <h4>1,000 Students Placed</h4>
+                    <p>Reached a major milestone of placing 1,000 students from 30+ countries into Chinese universities.</p>
+                </div>
+            </div>
+            <div class="timeline-item animate-in">
+                <div class="timeline-year">2024</div>
+                <div class="timeline-content">
+                    <h4>50+ Partner Universities</h4>
+                    <p>Expanded our network to over 50 partner universities, covering all major disciplines and scholarship types.</p>
+                </div>
+            </div>
+            <div class="timeline-item animate-in">
+                <div class="timeline-year">2026</div>
+                <div class="timeline-content">
+                    <h4>2,000+ Students & Counting</h4>
+                    <p>Continuing to grow and help more students access quality education in China every year.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" style="background: var(--white); max-width: 100%; padding: 4rem 2rem;">
+        <div style="max-width: 1200px; margin: 0 auto;">
+            <div class="section-header">
+                <h2>Meet Our Team</h2>
+                <p>Dedicated professionals committed to your educational success.</p>
+            </div>
+            <div class="team-grid">
+                <div class="team-card animate-in">
+                    <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=400&h=400&fit=crop&crop=face" alt="Team member">
+                    <div class="team-info">
+                        <h4>Dr. James Chen</h4>
+                        <p>Founder & CEO</p>
+                    </div>
+                </div>
+                <div class="team-card animate-in">
+                    <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=400&h=400&fit=crop&crop=face" alt="Team member">
+                    <div class="team-info">
+                        <h4>Sarah Liu</h4>
+                        <p>Head of Admissions</p>
+                    </div>
+                </div>
+                <div class="team-card animate-in">
+                    <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=400&h=400&fit=crop&crop=face" alt="Team member">
+                    <div class="team-info">
+                        <h4>Michael Wang</h4>
+                        <p>Scholarship Coordinator</p>
+                    </div>
+                </div>
+                <div class="team-card animate-in">
+                    <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=400&h=400&fit=crop&crop=face" alt="Team member">
+                    <div class="team-info">
+                        <h4>Emily Zhang</h4>
+                        <p>Student Support Lead</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="section-header">
+            <h2>Frequently Asked Questions</h2>
+            <p>Common questions about studying in China with CASAAID.</p>
+        </div>
+        <div style="max-width: 800px; margin: 0 auto;">
+            <div class="faq-item animate-in">
+                <div class="faq-question">Is CASAAID's service really free? ▼</div>
+                <div class="faq-answer">Yes, our services are completely free for students. We are funded by our partner universities, so you never pay us for application assistance, scholarship guidance, or visa support.</div>
+            </div>
+            <div class="faq-item animate-in">
+                <div class="faq-question">What are the requirements to apply? ▼</div>
+                <div class="faq-answer">Requirements vary by program, but generally include: a high school diploma (or equivalent), a valid passport, and meeting the language requirements (English or Chinese proficiency). We help you determine exactly what you need for your chosen program.</div>
+            </div>
+            <div class="faq-item animate-in">
+                <div class="faq-question">How long does the application process take? ▼</div>
+                <div class="faq-answer">The typical timeline is 3-6 months from initial consultation to arrival in China. This includes document preparation, university application, scholarship application, visa processing, and travel arrangements.</div>
+            </div>
+            <div class="faq-item animate-in">
+                <div class="faq-question">Do I need to know Chinese to study in China? ▼</div>
+                <div class="faq-answer">Not necessarily! Many programs, especially in Medicine, Engineering, and Business, are taught entirely in English. However, learning basic Chinese is recommended for daily life and can enhance your experience.</div>
+            </div>
+            <div class="faq-item animate-in">
+                <div class="faq-question">What scholarships are available? ▼</div>
+                <div class="faq-answer">We help students access Chinese Government Scholarships (CSC), Provincial Government Scholarships, University-specific scholarships, and Belt and Road Initiative scholarships. Coverage ranges from partial tuition to full tuition + living stipend.</div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-brand">
+                <a href="index.html" class="logo">CASAA<span>ID</span></a>
+                <p>China Admission Scholarship Agency Aid is dedicated to helping international students access quality education in China through comprehensive scholarship support and university placement services.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Programs</h4>
+                <ul>
+                    <li><a href="programs.html">Medicine</a></li>
+                    <li><a href="programs.html">Law & Philosophy</a></li>
+                    <li><a href="programs.html">Engineering</a></li>
+                    <li><a href="programs.html">Computer Science</a></li>
+                    <li><a href="programs.html">Architecture</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Support</h4>
+                <ul>
+                    <li><a href="scholarships.html">Scholarship Guide</a></li>
+                    <li><a href="about.html">Application Process</a></li>
+                    <li><a href="contact.html">Visa Assistance</a></li>
+                    <li><a href="about.html">FAQ</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Contact</h4>
+                <ul>
+                    <li><a href="contact.html">Email: info@casaaid.org</a></li>
+                    <li><a href="contact.html">WeChat: CASAAID</a></li>
+                    <li><a href="contact.html">WhatsApp: +86 XXX XXXX XXXX</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 CASAAID — China Admission Scholarship Agency Aid. All rights reserved.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
